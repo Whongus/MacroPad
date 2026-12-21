@@ -25,36 +25,39 @@ static const char *testheader[1][2] =
 
     //HOMESCREEN
 
-    #define TEXT_COLOR ST77XX_WHITE
+        #define TEXT_COLOR ST77XX_WHITE
 
-    //button layout
-    #define BUT_XORIGIN 0
-    #define BUT_YORIGIN 80
-    #define BUT_XLIM 320 
-    #define BUT_YLIM 240
-    #define BUT_GAP 6
-    #define BUT_ROW 4
-    #define BUT_COL 4
-    #define BUT_RAD 2
-    #define BUT_TEXTSIZE 2
-
-    //enc
-    #define ENC_XORIGIN 0
-    #define ENC_YORIGIN 10
-    #define ENC_XLIM 80 
-    #define ENC_YLIM 70
-    #define ENC_RAD 2
-    #define ENC_GAP 6
-    #define ENC_TEXTSIZE 2
-    //title
-    #define TIT_XORIGIN 100
-    #define TIT_YORIGIN 10
-    #define TIT_XLIM 300
-    #define TIT_YLIM 70
-    #define TIT_RAD 2
-    #define TIT_GAP 6
-    #define TIT_TEXTSIZE 3
+        //BUTTON LAYOUT
+        #define BUT_XORIGIN 0
+        #define BUT_YORIGIN 80
+        #define BUT_XLIM 320 
+        #define BUT_YLIM 240
+        #define BUT_GAP 6
+        #define BUT_ROW 4
+        #define BUT_COL 4
+        #define BUT_RAD 2
+        #define BUT_TEXTSIZE 2
+        //ENCODER
+        #define ENC_XORIGIN 0
+        #define ENC_YORIGIN 10
+        #define ENC_XLIM 80 
+        #define ENC_YLIM 70
+        #define ENC_RAD 2
+        #define ENC_GAP 6
+        #define ENC_TEXTSIZE 2
+        //TITLE
+        #define TIT_XORIGIN 100
+        #define TIT_YORIGIN 10
+        #define TIT_XLIM 300
+        #define TIT_YLIM 70
+        #define TIT_RAD 2
+        #define TIT_GAP 6
+        #define TIT_TEXTSIZE 3
     
+    //LAYER SCREEN
+
+        //LIST LAYOUT
+        
 
 
 // custom colors 
