@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "MacroPadRev0") (type "KiCad") (uri "${KIPRJMOD}/MacroPad symbols.kicad_sym") (options "") (descr ""))
+)

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "4311") (type "KiCad") (uri "${KIPRJMOD}/4311.pretty") (options "") (descr ""))
+)

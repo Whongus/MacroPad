@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Module") (type "KiCad") (uri "D:/School/Side Projects/MacroPad rev0/Kicad Projects/Module.pretty") (options "") (descr ""))
+	(lib (name "MacroPadRev0") (type "KiCad") (uri "${KIPRJMOD}/MacroPadRev0.pretty") (options "") (descr ""))
+)

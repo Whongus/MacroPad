@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Adafruit EYESPI 2.0 Inch 240x320 IPS TFT-eagle-import") (type "KiCad") (uri "${KIPRJMOD}/Adafruit EYESPI 2.0 Inch 240x320 IPS TFT-eagle-import.kicad_sym") (options "") (descr ""))
+)
