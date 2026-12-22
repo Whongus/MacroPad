@@ -30,6 +30,7 @@ void setup() {
   Encoder_Init();
 
   Menu_UpdateTheme();
+  FSM_Init();
 
 
   Serial.println("Setup complete");

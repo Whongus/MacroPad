@@ -179,8 +179,19 @@ void Menu_DrawLayerList() {
     Menu_WriteInGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, 
     LAY_TEXTSIZE, TEXT_COLOR, testlayer);
 
-    //first layer box, so it initializes with layer0 highlighted
 
+    int8_t curLayer = layers_getActive();
+
+    int8_t prevLayer = layers_getActive() + 1;
+
+     
+    Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
+        LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 
+        LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, TEXT_COLOR, testlayer);
+    /*
+    //first layer box, so it initializes with layer0 highlighted
+    //this was stupid for reasons i did not forsee
+    
     uint16_t lay1X0 = LAY_XORIGIN;
 
     uint16_t lay1Y0 = LAY_YORIGIN;
@@ -195,6 +206,8 @@ void Menu_DrawLayerList() {
     Menu_WriteInRect(lay1X0, lay1Y0, lay1X1, lay1Y1, 
     LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, testlayer[0][0]);
 
+    */
+
 }
 
 
@@ -206,7 +219,7 @@ void Menu_DrawSelect() {
     EncoderEvent encEvent = Encoder_CheckEvents();
 
     int8_t curLayer = layerSelected;
-    int8_t prevLayer = layerSelected + 1;
+    int8_t prevLayer = layerSelected - 1;
 
 
     switch (encEvent) {
@@ -221,6 +234,8 @@ void Menu_DrawSelect() {
             }
 
             curLayer = layerSelected;
+
+            layers_setActive(curLayer);
 
 
             Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
@@ -241,6 +256,8 @@ void Menu_DrawSelect() {
             }
 
             curLayer = layerSelected;
+
+            layers_setActive(curLayer);
 
             Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
             LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 

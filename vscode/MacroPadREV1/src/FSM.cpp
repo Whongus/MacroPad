@@ -13,6 +13,10 @@ enum UiStates {
 
 static UiStates activeState = UI_LAYERMAP;
 
+void FSM_Init(){
+    Menu_DrawHome();
+}
+
 void FSM_Run() {
 
     EncoderEvent encEvent = Encoder_CheckEvents();
