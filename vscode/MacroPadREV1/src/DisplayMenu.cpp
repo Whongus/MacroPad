@@ -1,5 +1,6 @@
 #include "DisplayMenu.h"
 #include "Layers.h"
+#include  "Encoder.h"
 #include <string.h>
 #include <Adafruit_ST7789.h>
 
@@ -9,11 +10,11 @@ static int selectedLayer = 0;
 
 static const char *testlayer[5][1] =
 {
+    {"Layer0"},
     {"Layer1"},
     {"Layer2"},
     {"Layer3"},
-    {"Layer4"},
-    {"Layer5"}
+    {"Layer4"}
 };
 
 
@@ -36,6 +37,7 @@ static const char *testmap[4][4] =
     //HOMESCREEN
 
         #define TEXT_COLOR ST77XX_WHITE
+        #define HIGHLIGHT_TEXT_COLOR backrndColor
 
         //BUTTON LAYOUT
         #define BUT_XORIGIN 0
@@ -170,17 +172,71 @@ void Menu_DrawLayerList() {
     //clear image
     tft.fillScreen(backrndColor);
 
-    //draw button grid
+   
     Menu_DrawRectGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, LAY_ROW, 
     LAY_COL, LAY_RAD, contrastColor);
 
-    //write text in button grid
+
     Menu_WriteInGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, 
     LAY_TEXTSIZE, TEXT_COLOR, testlayer);
 }
 
+
+
+static int8_t layerSelected = 0;
+
 void Menu_DrawSelect() {
-    
+
+    EncoderEvent encEvent = Encoder_CheckEvents();
+
+    int8_t curLayer = layerSelected;
+    int8_t prevLayer = layerSelected;
+
+    switch (encEvent) {
+
+        case (ENC_CW):
+
+            prevLayer = curLayer;
+
+            layerSelected += 1;
+            if(layerSelected >= LAY_ROW){
+                layerSelected = 0;
+            }
+
+            curLayer = layerSelected;
+
+
+            Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
+            LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 
+            LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, TEXT_COLOR, testlayer);
+
+            Serial.println("curLayer: " + String(curLayer) + " prevLayer: " + String(prevLayer));
+            break;
+
+
+        case (ENC_CCW):
+
+            prevLayer = curLayer;
+
+            layerSelected -= 1;
+            if(layerSelected < 0){
+                layerSelected = LAY_ROW - 1;
+            }
+
+            curLayer = layerSelected;
+
+            Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
+            LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 
+            LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, TEXT_COLOR, testlayer);
+
+            Serial.println("curLayer: " + String(curLayer) + " prevLayer: " + String(prevLayer));
+            break;
+
+            
+        case (ENC_NONE):
+            break;    
+    }    
+
 }
 
 
@@ -279,14 +335,14 @@ uint8_t size, uint16_t color, const char *(&text)[row][col]){
 
 
 
-        for (int col_i = 0; col_i < col; col_i++){
+    for (int col_i = 0; col_i < col; col_i++){
 
         uint16_t rectX0 = X0 + (rectW0 * col_i);
 
         uint16_t rectX1 = rectX0 + rectW0;
 
 
-            for(int row_i = 0; row_i < row; row_i++){
+        for(int row_i = 0; row_i < row; row_i++){
 
             uint16_t rectY0 = Y0 + (rectH0 * row_i);
             uint16_t rectY1 = rectY0 + rectH0;
@@ -297,8 +353,47 @@ uint8_t size, uint16_t color, const char *(&text)[row][col]){
             size, color, button_text);
 
         
-            }
-
         }
 
     }
+
+}
+
+template<size_t row, size_t col>
+void Menu_DrawSelectNext(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
+uint16_t gap, uint16_t radius, uint16_t color, uint16_t prevColor, int8_t curLay, int8_t prevLay, 
+uint8_t size, uint16_t textColor, uint16_t prevTextColor,const char *(&text)[row][col]){
+
+//take lay_defines, make variables which represent individual rectangles
+
+uint16_t curRectX0 = X0;
+
+uint16_t curRectY0 = Y0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW) * curLay;
+
+uint16_t curRectX1 = X1;
+
+uint16_t curRectY1 = curRectY0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW);
+
+uint16_t prevRectX0 = X0;
+
+uint16_t prevRectY0 = Y0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW) * prevLay;
+
+uint16_t prevRectX1 = X1;
+
+uint16_t prevRectY1 = prevRectY0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW);
+
+
+
+Menu_DrawRect(curRectX0, curRectY0, curRectX1, curRectY1, 
+gap, radius, color);
+
+Menu_WriteInRect(curRectX0, curRectY0, curRectX1, curRectY1,
+size, textColor, text[curLay][0]);
+
+Menu_DrawRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1, 
+gap, radius, prevColor);
+
+Menu_WriteInRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1,
+size, prevTextColor, text[prevLay][0]);
+
+}

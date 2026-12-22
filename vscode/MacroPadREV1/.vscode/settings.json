@@ -15,7 +15,7 @@
     "editor.acceptSuggestionOnEnter": "off",
     "editor.acceptSuggestionOnCommitCharacter": false,
     "editor.tabCompletion": "on",
-    "editor.wordBasedSuggestions": "off",
+    "editor.wordBasedSuggestions": "allDocuments",
     "editor.snippetSuggestions": "none",
     "editor.autoClosingBrackets": "never",
     "editor.autoClosingQuotes": "never"

@@ -38,9 +38,9 @@ void setup() {
 }
 
 void loop() {
-
-  EncoderEvent encEvent = Encoder_CheckEvents();
-
+  /*
+  EncoderEvent encEvent = Encoder_CheckEvents()
+  
   switch (encEvent){
 
     case ENC_CW:
@@ -55,5 +55,9 @@ void loop() {
       break;
 
   }
+  */
+
+
+  Menu_DrawSelect();
 
 }

@@ -49,3 +49,9 @@ void Menu_WriteInRect(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
 template<size_t row, size_t col>
 void Menu_WriteInGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
 uint8_t size, uint16_t color, const char *(&text)[row][col]);
+
+
+template<size_t row, size_t col>
+void Menu_DrawSelectNext(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
+uint16_t gap, uint16_t radius, uint16_t color, uint16_t prevColor, int8_t curLay, int8_t prevLay, 
+uint8_t size, uint16_t textColor, uint16_t prevTextColor,const char *(&text)[row][col]);
