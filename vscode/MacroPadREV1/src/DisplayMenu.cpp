@@ -48,7 +48,7 @@ static int selectedLayer = 0;
 
         //LIST LAYOUT
         #define LAY_XORIGIN 0
-        #define LAY_YORIGIN 20
+        #define LAY_YORIGIN 40
         #define LAY_XLIM 320
         #define LAY_YLIM 240    
         #define LAY_GAP 6
