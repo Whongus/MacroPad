@@ -1,35 +1,12 @@
 #include "DisplayMenu.h"
 #include "Layers.h"
-#include  "Encoder.h"
+#include "Encoder.h"
 #include <string.h>
 #include <Adafruit_ST7789.h>
 
 extern Adafruit_ST7789 tft;
 
 static int selectedLayer = 0;
-
-static const char *testlayer[5][1] =
-{
-    {"Layer0"},
-    {"Layer1"},
-    {"Layer2"},
-    {"Layer3"},
-    {"Layer4"}
-};
-
-
-static const char *testheader[1][2] =
-{
-    {"Vol", "Default"}
-};
-
-static const char *testmap[4][4] = 
-{
-    {"key0", "key1", "key2", "key3"},
-    {"key4", "key5", "key6", "key7"},
-    {"key8", "key9", "keyA", "keyB"},
-    {"keyC", "keyD", "keyE", "keyF"}
-};
 
 
 //DEFINES
@@ -38,6 +15,7 @@ static const char *testmap[4][4] =
 
         #define TEXT_COLOR ST77XX_WHITE
         #define HIGHLIGHT_TEXT_COLOR backrndColor
+        #define HIGHLIGHT_COLOR
 
         //BUTTON LAYOUT
         #define BUT_XORIGIN 0
@@ -70,7 +48,7 @@ static const char *testmap[4][4] =
 
         //LIST LAYOUT
         #define LAY_XORIGIN 0
-        #define LAY_YORIGIN 40
+        #define LAY_YORIGIN 20
         #define LAY_XLIM 320
         #define LAY_YLIM 240    
         #define LAY_GAP 6
@@ -79,7 +57,28 @@ static const char *testmap[4][4] =
         #define LAY_RAD 5
         #define LAY_TEXTSIZE 2
 
+static const char *testlayer[LAY_ROW][LAY_COL] =
+{
+    {"Layer0"},
+    {"Layer1"},
+    {"Layer2"},
+    {"Layer3"},
+    {"Layer4"}
+};
 
+
+static const char *testheader[1][2] =
+{
+    {"Vol", "Default"}
+};
+
+static const char *testmap[BUT_ROW][BUT_COL] = 
+{
+    {"key0", "key1", "key2", "key3"},
+    {"key4", "key5", "key6", "key7"},
+    {"key8", "key9", "keyA", "keyB"},
+    {"keyC", "keyD", "keyE", "keyF"}
+};
         
 
 
@@ -146,8 +145,8 @@ void Menu_DrawHome() {
     //delay(1000);
 
     //draw button grid
-    Menu_DrawRectGrid(BUT_XORIGIN, BUT_YORIGIN, BUT_XLIM, BUT_YLIM, BUT_GAP, BUT_ROW, 
-    BUT_COL, BUT_RAD, contrastColor);
+    Menu_DrawRectGrid(BUT_XORIGIN, BUT_YORIGIN, BUT_XLIM, BUT_YLIM, BUT_GAP, 
+    BUT_RAD, contrastColor, testmap);
 
     //delay(1000);
 
@@ -173,12 +172,29 @@ void Menu_DrawLayerList() {
     tft.fillScreen(backrndColor);
 
    
-    Menu_DrawRectGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, LAY_ROW, 
-    LAY_COL, LAY_RAD, contrastColor);
+    Menu_DrawRectGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
+    LAY_RAD, contrastColor, testlayer);
 
 
     Menu_WriteInGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, 
     LAY_TEXTSIZE, TEXT_COLOR, testlayer);
+
+    //first layer box, so it initializes with layer0 highlighted
+
+    uint16_t lay1X0 = LAY_XORIGIN;
+
+    uint16_t lay1Y0 = LAY_YORIGIN;
+
+    uint16_t lay1X1 = LAY_XLIM;
+
+    uint16_t lay1Y1 = lay1Y0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW);
+
+    Menu_DrawRect(lay1X0, lay1Y0, lay1X1, lay1Y1, LAY_GAP, 
+    LAY_RAD, ST77XX_WHITE);
+
+    Menu_WriteInRect(lay1X0, lay1Y0, lay1X1, lay1Y1, 
+    LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, testlayer[0][0]);
+
 }
 
 
@@ -190,7 +206,8 @@ void Menu_DrawSelect() {
     EncoderEvent encEvent = Encoder_CheckEvents();
 
     int8_t curLayer = layerSelected;
-    int8_t prevLayer = layerSelected;
+    int8_t prevLayer = layerSelected + 1;
+
 
     switch (encEvent) {
 
@@ -234,7 +251,9 @@ void Menu_DrawSelect() {
 
             
         case (ENC_NONE):
-            break;    
+            //Serial.println("No event");
+            break;
+   
     }    
 
 }
@@ -242,9 +261,9 @@ void Menu_DrawSelect() {
 
 // HELPER FUNCTIONS
 
-
+template<size_t row,size_t col>
 void Menu_DrawRectGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
-uint16_t gap, uint16_t row, uint16_t col, uint16_t radius, uint16_t color){
+uint16_t gap, uint16_t radius, uint16_t color, const char *(&text)[row][col]){
 
     uint16_t rectW0 = ( (X1 - X0) / col );
 

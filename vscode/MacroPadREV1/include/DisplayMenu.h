@@ -29,8 +29,9 @@ void Menu_DrawSelect();
 // X1 and Y1 define the end point of the grid which is the bottom right corner of the array
 // gap defines the number of pixels between each rectangle within the array
 // row defines the number of rows, col defines the number of columns  
-void Menu_DrawRectGrid(uint16_t X0, uint16_t Y0, uint16_t X1,uint16_t Y1, 
-uint16_t gap, uint16_t row, uint16_t col, uint16_t radius, uint16_t color);
+template<size_t row,size_t col>
+void Menu_DrawRectGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
+uint16_t gap, uint16_t radius, uint16_t color, const char *(&text)[row][col]);
 
 
 // Menu_DrawRectGrid draws a single rectangle with a specified gap, 
