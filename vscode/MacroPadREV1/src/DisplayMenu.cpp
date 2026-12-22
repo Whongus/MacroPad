@@ -7,17 +7,27 @@ extern Adafruit_ST7789 tft;
 
 static int selectedLayer = 0;
 
+static const char *testlayer[5][1] =
+{
+    {"Layer1"},
+    {"Layer2"},
+    {"Layer3"},
+    {"Layer4"},
+    {"Layer5"}
+};
+
+
+static const char *testheader[1][2] =
+{
+    {"Vol", "Default"}
+};
+
 static const char *testmap[4][4] = 
 {
     {"key0", "key1", "key2", "key3"},
     {"key4", "key5", "key6", "key7"},
     {"key8", "key9", "keyA", "keyB"},
     {"keyC", "keyD", "keyE", "keyF"}
-};
-
-static const char *testheader[1][2] =
-{
-    {"Vol", "Default"}
 };
 
 
@@ -35,14 +45,14 @@ static const char *testheader[1][2] =
         #define BUT_GAP 6
         #define BUT_ROW 4
         #define BUT_COL 4
-        #define BUT_RAD 2
+        #define BUT_RAD 5
         #define BUT_TEXTSIZE 2
         //ENCODER
         #define ENC_XORIGIN 0
-        #define ENC_YORIGIN 10
+        #define ENC_YORIGIN 0
         #define ENC_XLIM 80 
-        #define ENC_YLIM 70
-        #define ENC_RAD 2
+        #define ENC_YLIM 80
+        #define ENC_RAD 30
         #define ENC_GAP 6
         #define ENC_TEXTSIZE 2
         //TITLE
@@ -50,13 +60,24 @@ static const char *testheader[1][2] =
         #define TIT_YORIGIN 10
         #define TIT_XLIM 300
         #define TIT_YLIM 70
-        #define TIT_RAD 2
+        #define TIT_RAD 5
         #define TIT_GAP 6
         #define TIT_TEXTSIZE 3
     
     //LAYER SCREEN
 
         //LIST LAYOUT
+        #define LAY_XORIGIN 0
+        #define LAY_YORIGIN 40
+        #define LAY_XLIM 320
+        #define LAY_YLIM 240    
+        #define LAY_GAP 6
+        #define LAY_ROW 5
+        #define LAY_COL 1
+        #define LAY_RAD 5
+        #define LAY_TEXTSIZE 2
+
+
         
 
 
@@ -107,39 +128,60 @@ void Menu_Init() {
 
 void Menu_DrawHome() {
 
+    //clear image
     tft.fillScreen(backrndColor);
 
     //delay(1000);
 
+    //draw encoder rectangle
     Menu_DrawRect(ENC_XORIGIN, ENC_YORIGIN, ENC_XLIM, ENC_YLIM, ENC_GAP, ENC_RAD, contrastColor);
 
     //delay(1000);
 
+    //draw title rectangle
     Menu_DrawRect(TIT_XORIGIN, TIT_YORIGIN, TIT_XLIM, TIT_YLIM, TIT_GAP, TIT_RAD, contrastColor);
 
     //delay(1000);
 
+    //draw button grid
     Menu_DrawRectGrid(BUT_XORIGIN, BUT_YORIGIN, BUT_XLIM, BUT_YLIM, BUT_GAP, BUT_ROW, 
-        BUT_COL, BUT_RAD, contrastColor);
+    BUT_COL, BUT_RAD, contrastColor);
 
     //delay(1000);
 
-    Serial.println("Finished Drawing Rect");
+    //Serial.println("Finished Drawing Rect");
         
+
+    //write text in encoder rectangle
     Menu_WriteInRect(ENC_XORIGIN, ENC_YORIGIN, ENC_XLIM, ENC_YLIM,
-         ENC_TEXTSIZE, TEXT_COLOR, testheader[0][0]);
+    ENC_TEXTSIZE, TEXT_COLOR, testheader[0][0]);
 
+    //write text in title rectangle
     Menu_WriteInRect(TIT_XORIGIN, TIT_YORIGIN, TIT_XLIM, TIT_YLIM,
-         TIT_TEXTSIZE, TEXT_COLOR, testheader[0][1]);
+    TIT_TEXTSIZE, TEXT_COLOR, testheader[0][1]);
 
+    //write text in button grid
     Menu_WriteInGrid(BUT_XORIGIN, BUT_YORIGIN, BUT_XLIM, BUT_YLIM, 
-        BUT_ROW, BUT_COL, BUT_TEXTSIZE, TEXT_COLOR, testmap);
-
-
-
+    BUT_TEXTSIZE, TEXT_COLOR, testmap);
 
 }
 
+void Menu_DrawLayerList() {
+    //clear image
+    tft.fillScreen(backrndColor);
+
+    //draw button grid
+    Menu_DrawRectGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, LAY_ROW, 
+    LAY_COL, LAY_RAD, contrastColor);
+
+    //write text in button grid
+    Menu_WriteInGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, 
+    LAY_TEXTSIZE, TEXT_COLOR, testlayer);
+}
+
+void Menu_DrawSelect() {
+    
+}
 
 
 // HELPER FUNCTIONS
@@ -203,32 +245,33 @@ uint16_t gap, uint16_t radius, uint16_t color){
 void Menu_WriteInRect(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
     uint8_t size, uint16_t color, const char *text){
  
-    uint16_t textW = 6 * (strlen(text) * size);
+    uint16_t textW = 6 * (strlen(text) * size); //default font is 6 pixels wide per character
 
-    uint16_t textH = 8 * size;
+    uint16_t textH = 8 * size; //default font is 8 pixels tall per character
 
     uint16_t strXpos = X0 + ((X1 - X0) - textW) / 2 ;
 
     uint16_t strYpos = Y0 + ((Y1 - Y0) - textH) / 2 ;
 
-    Serial.println("Setting text size");
+    //Serial.println("Setting text size");
     tft.setTextSize(size);
 
-    Serial.println("Setting text color");
+    //Serial.println("Setting text color");
     tft.setTextColor(color);
 
-    Serial.println("Setting cursor");
+    //Serial.println("Setting cursor");
     tft.setCursor(strXpos, strYpos);
 
-    Serial.println("Printing text");
+    //Serial.println("Printing text");
     tft.println(text);
 
-    Serial.println("Finished printing text");
+    //Serial.println("Finished printing text");
 }
 
 
-void Menu_WriteInGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
-    uint16_t row, uint16_t col, uint8_t size, uint16_t color, const char *text[][4]){
+template<size_t row, size_t col>
+void Menu_WriteInGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
+uint8_t size, uint16_t color, const char *(&text)[row][col]){
     
     uint16_t rectW0 = ( (X1 - X0) / col );
 

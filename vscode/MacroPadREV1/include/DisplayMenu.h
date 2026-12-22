@@ -15,13 +15,12 @@ void Menu_UpdateTheme();
 //Displays the active layer aswell as the keymap.
 void Menu_DrawHome();
 
+//Menu_DrawLayerList draws the layer selection page
+void Menu_DrawLayerList();
 
-void Menu_DrawLayers();
-
-
-
-
-//void Menu_DrawSelect();
+//Menu_DrawSelect draws over the layer list page to display which 
+//layer is highlighted for selection
+void Menu_DrawSelect();
 
 
 
@@ -47,5 +46,6 @@ void Menu_WriteInRect(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
 
 //Menu_WriteInGrid forms an array of rectangles and centers a given string within each
 //of the arrays rectangles. Functions similarly to Menu_DrawRectGrid
-void Menu_WriteInGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1, 
-    uint16_t row, uint16_t col, uint8_t size, uint16_t color, const char *text[][4]);
+template<size_t row, size_t col>
+void Menu_WriteInGrid(uint16_t X0, uint16_t Y0, uint16_t X1, uint16_t Y1,
+uint8_t size, uint16_t color, const char *(&text)[row][col]);

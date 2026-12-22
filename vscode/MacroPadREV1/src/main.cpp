@@ -2,6 +2,7 @@
 #include <Adafruit_ST7789.h>
 #include "DisplayMenu.h"
 #include "Layers.h" 
+#include "Encoder.h"
 
 
 
@@ -28,13 +29,31 @@ void setup() {
     tft.init(240, 320);
     tft.setRotation(1);
 
-    //delay(2000);
+  
+    Encoder_Init();
 
     Menu_Init();
     Menu_UpdateTheme();
-    Menu_DrawHome();
+    Menu_DrawLayerList();
 }
 
 void loop() {
-  
+
+  EncoderEvent encEvent = Encoder_CheckEvents();
+
+  switch (encEvent){
+
+    case ENC_CW:
+      Serial.println("CW");
+      break;
+
+    case ENC_CCW:
+      Serial.println("CCW");
+      break;
+
+    case ENC_NONE:
+      break;
+
+  }
+
 }
