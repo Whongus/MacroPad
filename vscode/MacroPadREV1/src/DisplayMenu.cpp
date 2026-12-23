@@ -59,17 +59,21 @@ static int8_t layerSelected = 0;
 
 static const char *testlayer[LAY_ROW][LAY_COL] =
 {
-    {"Layer0"},
-    {"Layer1"},
-    {"Layer2"},
-    {"Layer3"},
-    {"Layer4"}
+    {Layers_getName(0)},
+    {Layers_getName(1)},
+    {Layers_getName(2)},
+    {Layers_getName(3)},
+    {Layers_getName(4)}
 };
 
 
-static const char *testheader[1][2] =
+static const char *testheader[LAY_ROW][2] =
 {
-    {"Vol", "Default"}
+    {"Vol", Layers_getName(0)},
+    {"Vol", Layers_getName(1)},
+    {"Vol", Layers_getName(2)},
+    {"Vol", Layers_getName(3)},
+    {"Vol", Layers_getName(4)},
 };
 
 static const char *testmap[BUT_ROW][BUT_COL] = 
@@ -124,7 +128,7 @@ void Menu_UpdateTheme()
 
 
 void Menu_Init() {
-    layerSelected = layers_getActive();
+    layerSelected = Layers_getActive();
 }
 
 void Menu_DrawHome() {
@@ -156,11 +160,11 @@ void Menu_DrawHome() {
 
     //write text in encoder rectangle
     Menu_WriteInRect(ENC_XORIGIN, ENC_YORIGIN, ENC_XLIM, ENC_YLIM,
-    ENC_TEXTSIZE, TEXT_COLOR, testheader[0][0]);
+    ENC_TEXTSIZE, TEXT_COLOR, testheader[Layers_getActive()][0]);
 
     //write text in title rectangle
     Menu_WriteInRect(TIT_XORIGIN, TIT_YORIGIN, TIT_XLIM, TIT_YLIM,
-    TIT_TEXTSIZE, TEXT_COLOR, testheader[0][1]);
+    TIT_TEXTSIZE, TEXT_COLOR, testheader[Layers_getActive()][1]);
 
     //write text in button grid
     Menu_WriteInGrid(BUT_XORIGIN, BUT_YORIGIN, BUT_XLIM, BUT_YLIM, 
@@ -222,7 +226,7 @@ void Menu_DrawSelect() {
 
             curLayer = layerSelected;
 
-            layers_setActive(curLayer);
+            Layers_setActive(curLayer);
 
 
             Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
@@ -244,7 +248,7 @@ void Menu_DrawSelect() {
 
             curLayer = layerSelected;
 
-            layers_setActive(curLayer);
+            Layers_setActive(curLayer);
 
             Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
             LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 

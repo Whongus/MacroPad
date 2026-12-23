@@ -5,10 +5,13 @@ enum Layer {
     layer_media,
     layer_gaming,
     layer_editiing,
+    layer_stuff,
 
     num_layers
 };
 
-void layers_setActive(int layer);
-int layers_getActive();
-const char* layers_getName(int layer);
+void Layers_setActive(int layer);
+
+int Layers_getActive();
+
+const char* Layers_getName(int layer);

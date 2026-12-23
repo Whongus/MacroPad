@@ -7,11 +7,12 @@ static const char* layerNames[num_layers] = {
     "Media",
     "Gaming",
     "Editing",
+    "Stuff"
 };
 
 
 
-void layers_setActive(int layer) {
+void Layers_setActive(int layer) {
     if (layer < 0 || layer >= num_layers)
     {
         return;
@@ -20,7 +21,7 @@ void layers_setActive(int layer) {
     activeLayer = layer; 
 }
 
-int layers_getActive() {
+int Layers_getActive() {
     return activeLayer;
 }
 

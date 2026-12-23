@@ -19,7 +19,7 @@ void FSM_Init(){
 
 void FSM_Run() {
 
-    EncoderEvent encEvent = Encoder_CheckEvents();
+    //EncoderEvent encEvent = Encoder_CheckEvents();
 
     KeyMatrix_Update();
 
