@@ -6,7 +6,7 @@
 
 extern Adafruit_ST7789 tft;
 
-static int selectedLayer = 0;
+static int8_t layerSelected = 0;
 
 
 //DEFINES
@@ -124,13 +124,14 @@ void Menu_UpdateTheme()
 
 
 void Menu_Init() {
-    selectedLayer = layers_getActive();
+    layerSelected = layers_getActive();
 }
 
 void Menu_DrawHome() {
 
     //clear image
     tft.fillScreen(backrndColor);
+
 
     //delay(1000);
 
@@ -167,6 +168,9 @@ void Menu_DrawHome() {
 
 }
 
+
+
+
 void Menu_DrawLayerList() {
     //clear image
     tft.fillScreen(backrndColor);
@@ -180,46 +184,29 @@ void Menu_DrawLayerList() {
     LAY_TEXTSIZE, TEXT_COLOR, testlayer);
 
 
-    int8_t curLayer = layers_getActive();
+    int8_t curLayer = layerSelected;
+    int8_t prevLayer = layerSelected;
 
-    int8_t prevLayer = layers_getActive() + 1;
 
      
     Menu_DrawSelectNext(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
         LAY_RAD, ST77XX_WHITE, contrastColor, curLayer, prevLayer, 
         LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, TEXT_COLOR, testlayer);
-    /*
-    //first layer box, so it initializes with layer0 highlighted
-    //this was stupid for reasons i did not forsee
-    
-    uint16_t lay1X0 = LAY_XORIGIN;
 
-    uint16_t lay1Y0 = LAY_YORIGIN;
-
-    uint16_t lay1X1 = LAY_XLIM;
-
-    uint16_t lay1Y1 = lay1Y0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW);
-
-    Menu_DrawRect(lay1X0, lay1Y0, lay1X1, lay1Y1, LAY_GAP, 
-    LAY_RAD, ST77XX_WHITE);
-
-    Menu_WriteInRect(lay1X0, lay1Y0, lay1X1, lay1Y1, 
-    LAY_TEXTSIZE, HIGHLIGHT_TEXT_COLOR, testlayer[0][0]);
-
-    */
+   
 
 }
 
 
 
-static int8_t layerSelected = 0;
+
 
 void Menu_DrawSelect() {
 
     EncoderEvent encEvent = Encoder_CheckEvents();
 
     int8_t curLayer = layerSelected;
-    int8_t prevLayer = layerSelected - 1;
+    int8_t prevLayer = layerSelected;
 
 
     switch (encEvent) {
@@ -252,7 +239,7 @@ void Menu_DrawSelect() {
 
             layerSelected -= 1;
             if(layerSelected < 0){
-                layerSelected = LAY_ROW - 1;
+                layerSelected = LAY_ROW -1;
             }
 
             curLayer = layerSelected;
@@ -418,18 +405,16 @@ uint16_t prevRectX1 = X1;
 
 uint16_t prevRectY1 = prevRectY0 + ((LAY_YLIM - LAY_YORIGIN) / LAY_ROW);
 
+Menu_DrawRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1, 
+gap, radius, prevColor);
 
+Menu_WriteInRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1,
+size, prevTextColor, text[prevLay][0]);
 
 Menu_DrawRect(curRectX0, curRectY0, curRectX1, curRectY1, 
 gap, radius, color);
 
 Menu_WriteInRect(curRectX0, curRectY0, curRectX1, curRectY1,
 size, textColor, text[curLay][0]);
-
-Menu_DrawRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1, 
-gap, radius, prevColor);
-
-Menu_WriteInRect(prevRectX0, prevRectY0, prevRectX1, prevRectY1,
-size, prevTextColor, text[prevLay][0]);
 
 }
