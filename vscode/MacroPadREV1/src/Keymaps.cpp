@@ -9,6 +9,7 @@
 #include "KeyMatrix.h"
 #include "Encoder.h"
 
+
 #define ROWS 5
 #define COLUMNS 4
 
@@ -17,40 +18,66 @@ static USBHIDConsumerControl ConsumerControl;
 static USBHIDKeyboard Keyboard;
 static USBHIDGamepad Gamepad;
 
-static const KeyAction Default[ROWS][COLUMNS] = {
+static const KeyAction zero[ROWS][COLUMNS] = {
     {
-        {HID_KEYBOARD, KEY_CAPS_LOCK, "Cps Lk"},
-        {HID_KEYBOARD, KEY_NUM_LOCK,  "Num Lk"},
+        {HID_KEYBOARD, KEY_INSERT, "Insrt"},
+        {HID_KEYBOARD, KEY_HOME, "Home"},
+        {HID_KEYBOARD, KEY_PAGE_UP, "PgUp"},
+        {HID_CONSUMER, CONSUMER_CONTROL_CALCULATOR, "Calc"}
+    },
+    {
+        {HID_KEYBOARD, KEY_DELETE, "Del"},
+        {HID_KEYBOARD, KEY_END,  "End"},
+        {HID_KEYBOARD, KEY_PAGE_DOWN, "PgDwn"},
+        {HID_CONSUMER, CONSUMER_CONTROL_LOCAL_BROWSER, "File"}
+    },
+    {
+        {HID_CONSUMER, CONSUMER_CONTROL_SEARCH, "Serch"},
+        {HID_CONSUMER, CONSUMER_CONTROL_BACK,  "Back"},
+        {HID_CONSUMER, CONSUMER_CONTROL_FORWARD, "Fwrd"},
+        {HID_CONSUMER, CONSUMER_CONTROL_REFRESH, "Rfrsh"}
+    },
+    {
+        {},
+        {},
+        {},
+        {}
+    },
+    {
+        {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_INCREMENT, "Vol"},
+        {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_DECREMENT, ""}
+    }
+};
+
+
+static const KeyAction one[ROWS][COLUMNS] = {
+    {
+        {HID_CONSUMER, CONSUMER_CONTROL_MUTE, "Mute"},
+        {HID_CONSUMER, CONSUMER_CONTROL_SCAN_PREVIOUS, "Prev"},
+        {HID_CONSUMER, CONSUMER_CONTROL_PLAY_PAUSE, "Play"},        
+        {HID_CONSUMER, CONSUMER_CONTROL_SCAN_NEXT, "Next"}   
+        
+    },
+    {
+        {HID_CONSUMER, CONSUMER_CONTROL_BASS_INCREMENT, "Bass+"},
+        {HID_CONSUMER, CONSUMER_CONTROL_TREBLE_INCREMENT, "Trbl+"},
+        {HID_CONSUMER, CONSUMER_CONTROL_REWIND, "Rwnd"},
+        {HID_CONSUMER, CONSUMER_CONTROL_FAST_FORWARD, "Fwrd"} 
+    },
+    {
+        {HID_CONSUMER, CONSUMER_CONTROL_BASS_DECREMENT, "Bass-"},
+        {HID_CONSUMER, CONSUMER_CONTROL_TREBLE_DECREMENT,  "Trbl-"},
         {},
         {}
     },
     {},
-    {},
-    {},
     {
         {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_INCREMENT, "Vol"},
         {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_DECREMENT, ""}
     }
 };
 
-
-static const KeyAction Media[ROWS][COLUMNS] = {
-    {
-        {HID_CONSUMER, CONSUMER_CONTROL_PLAY_PAUSE,    "Play"},
-        {HID_CONSUMER, CONSUMER_CONTROL_REWIND,        "Rwd"},
-        {HID_CONSUMER, CONSUMER_CONTROL_FAST_FORWARD,  "Fwrd"},
-        {HID_CONSUMER, CONSUMER_CONTROL_MUTE,          "Mute"}
-    },
-    {},
-    {},
-    {},
-    {
-        {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_INCREMENT, "Vol"},
-        {HID_CONSUMER, CONSUMER_CONTROL_VOLUME_DECREMENT, ""}
-    }
-};
-
-static const KeyAction Gaming[ROWS][COLUMNS] = 
+static const KeyAction two[ROWS][COLUMNS] = 
 {
     {
 
@@ -69,7 +96,7 @@ static const KeyAction Gaming[ROWS][COLUMNS] =
     } 
 };
 
-static const KeyAction Editing[ROWS][COLUMNS] = 
+static const KeyAction three[ROWS][COLUMNS] = 
 {
     {
 
@@ -88,7 +115,7 @@ static const KeyAction Editing[ROWS][COLUMNS] =
     } 
 };
 
-static const KeyAction Stuff[ROWS][COLUMNS] = 
+static const KeyAction four[ROWS][COLUMNS] = 
 {
     {
 
@@ -110,7 +137,7 @@ static const KeyAction Stuff[ROWS][COLUMNS] =
 
 
 
-static const KeyAction (*activeMap)[COLUMNS] = Default;
+static const KeyAction (*activeMap)[COLUMNS] = zero;
 
 
 void Keymaps_Init() {
@@ -130,27 +157,27 @@ int activeLayer = Layers_getActive();
     {
         case 0:
 
-            activeMap = Default;
+            activeMap = zero;
             break;
 
         case 1:
 
-            activeMap = Media;
+            activeMap = one;
             break;
 
         case 2:
 
-            activeMap = Gaming;
+            activeMap = two;
             break;
 
         case 3:
 
-            activeMap = Editing;
+            activeMap = three;
             break;
 
         case 4:
 
-            activeMap = Stuff;
+            activeMap = four;
             break;
     
     }

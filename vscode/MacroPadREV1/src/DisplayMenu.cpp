@@ -46,6 +46,11 @@ static int8_t layerSelected = 0;
         #define TIT_TEXTSIZE 3
     
     //LAYER SCREEN
+        //LIST TITLE
+        #define LAY_TIT_XORIGIN 40
+        #define LAY_TIT_YORIGIN 0
+        #define LAY_TIT_XLIM 280
+        #define LAY_TIT_YLIM 30
 
         //LIST LAYOUT
         #define LAY_XORIGIN 0
@@ -57,6 +62,13 @@ static int8_t layerSelected = 0;
         #define LAY_COL 1
         #define LAY_RAD 5
         #define LAY_TEXTSIZE 2
+
+static const char *testlayerheader[1][2] =
+{
+    {"Layer Selection", "1/1"},
+
+};
+
 
 static const char *testlayer[LAY_ROW][LAY_COL] =
 {
@@ -190,6 +202,11 @@ void Menu_DrawLayerList() {
     //clear image
     tft.fillScreen(backrndColor);
 
+    Menu_DrawRect(LAY_TIT_XORIGIN, LAY_TIT_YORIGIN, LAY_TIT_XLIM, LAY_TIT_YLIM,
+    LAY_GAP, LAY_RAD, contrastColor);
+
+    Menu_WriteInRect(LAY_TIT_XORIGIN, LAY_TIT_YORIGIN, LAY_TIT_XLIM, LAY_TIT_YLIM,
+    LAY_TEXTSIZE, TEXT_COLOR, testlayerheader[0][0]);
    
     Menu_DrawRectGrid(LAY_XORIGIN, LAY_YORIGIN, LAY_XLIM, LAY_YLIM, LAY_GAP, 
     LAY_RAD, contrastColor, testlayer);
