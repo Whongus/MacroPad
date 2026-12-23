@@ -3,6 +3,7 @@
 #include "Encoder.h"
 #include <string.h>
 #include <Adafruit_ST7789.h>
+#include "Keymaps.h"
 
 extern Adafruit_ST7789 tft;
 
@@ -69,20 +70,14 @@ static const char *testlayer[LAY_ROW][LAY_COL] =
 
 static const char *testheader[LAY_ROW][2] =
 {
-    {"Vol", Layers_getName(0)},
-    {"Vol", Layers_getName(1)},
-    {"Vol", Layers_getName(2)},
-    {"Vol", Layers_getName(3)},
-    {"Vol", Layers_getName(4)},
+    {Keymaps_GetLabel(4, 0), Layers_getName(0)},
+    {Keymaps_GetLabel(4, 0), Layers_getName(1)},
+    {Keymaps_GetLabel(4, 0), Layers_getName(2)},
+    {Keymaps_GetLabel(4, 0), Layers_getName(3)},
+    {Keymaps_GetLabel(4, 0), Layers_getName(4)},
 };
 
-static const char *testmap[BUT_ROW][BUT_COL] = 
-{
-    {"key0", "key1", "key2", "key3"},
-    {"key4", "key5", "key6", "key7"},
-    {"key8", "key9", "keyA", "keyB"},
-    {"keyC", "keyD", "keyE", "keyF"}
-};
+static const char *testmap[BUT_ROW][BUT_COL] =  {};
         
 
 
@@ -103,7 +98,7 @@ uint16_t LightGreen = tft.color565(2, 63, 2);
 uint16_t backrndColor = 0x0000;
 uint16_t contrastColor = 0x0000;
 
-int colorTheme = 2;
+int colorTheme = 0;
 
 void Menu_UpdateTheme()
 {
@@ -131,7 +126,23 @@ void Menu_Init() {
     layerSelected = Layers_getActive();
 }
 
+static void Menu_UpdateMap() {
+
+    for (int row = 0; row < BUT_ROW; row++) {
+
+        for (int col = 0; col < BUT_COL; col++) {
+
+            testmap[row][col] = Keymaps_GetLabel(row, col);
+
+        }
+    }
+}
+
+
 void Menu_DrawHome() {
+
+    Keymaps_getActive();
+    Menu_UpdateMap();
 
     //clear image
     tft.fillScreen(backrndColor);

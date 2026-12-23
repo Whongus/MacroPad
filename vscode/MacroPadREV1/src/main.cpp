@@ -4,7 +4,12 @@
 #include "Layers.h" 
 #include "Encoder.h"
 #include "KeyMatrix.h"
+#include "Keymaps.h"
 #include "FSM.h"
+#include <FS.h>
+#include <USB.h>
+#include <USBHIDKeyboard.h>
+#include <USBHIDConsumerControl.h>
 
 
 
@@ -26,12 +31,16 @@ void setup() {
   tft.init(240, 320);
   tft.setRotation(1);
 
+  
   KeyMatrix_Init();
   Encoder_Init();
-
+  Keymaps_Init();
+  Keymaps_getActive();
+  USB.begin();
+  Menu_Init();
   Menu_UpdateTheme();
   FSM_Init();
-
+  Keymaps_Init();
 
   Serial.println("Setup complete");
 }

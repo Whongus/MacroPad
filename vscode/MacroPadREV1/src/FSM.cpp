@@ -4,6 +4,7 @@
 #include "Layers.h" 
 #include "Encoder.h"
 #include "KeyMatrix.h"
+#include "Keymaps.h"
 
 
 enum UiStates {
@@ -30,6 +31,8 @@ void FSM_Run() {
 
         case UI_LAYERMAP:
 
+        Keymaps_Run();
+        Keymaps_RunEncoder(Encoder_CheckEvents());
 
         if (encButton == KEY_PRESSED) {
 
@@ -50,6 +53,7 @@ void FSM_Run() {
             activeState = UI_LAYERMAP;
 
             Menu_DrawHome();
+            Keymaps_getActive();
         }
 
 
